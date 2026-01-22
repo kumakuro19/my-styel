@@ -7,7 +7,7 @@ body {
   line-height: 1.6;
 }
 
-.header { border-bottom: 1px solid #ddd; padding: 12px 16px; }
+.header { border-bottom: 1px solid #ddd; padding: 12px 16px;background-color: #f5f5f5; }
 
 .header-inner {
   max-width: var(--max);
@@ -20,10 +20,15 @@ body {
 
 .logo { font-weight: 700; text-decoration: none; color: #111; }
 .nav a { margin-left: 12px; text-decoration: none; color: #111; }
-.nav a:hover { text-decoration: underline; }
+.nav a:hover {
+  text-decoration: underline;
+  color: #ffcc00;
+}
+
 
 .main {
   max-width: var(--max);
   margin: 0 auto;
   padding: 24px 16px;
 }
+
