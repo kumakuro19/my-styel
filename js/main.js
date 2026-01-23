@@ -64,21 +64,41 @@ function saveLinks(links) {
 // 画面描画
 // ================================
 function renderLinks(links) {
-  list.innerHTML = ""; // 一旦クリア
-  links.forEach((url) => {
+  list.innerHTML = "";
+
+  links.forEach((url, index) => {
     const li = document.createElement("li");
     li.className = "list-item";
 
     const a = document.createElement("a");
-    a.href = url;                 // 実際に開く先（フルURL）
-    a.textContent = shortLabel(url); // 表示だけ短く
+    a.href = url;
+    a.textContent = shortLabel(url);
     a.target = "_blank";
     a.rel = "noopener noreferrer";
 
+    // 削除ボタン
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn-delete";
+    delBtn.textContent = "削除";
+
+    delBtn.addEventListener("click", () => {
+      // 1) 配列から削除
+      links.splice(index, 1);
+
+      // 2) 保存更新
+      saveLinks(links);
+
+      // 3) 再描画
+      renderLinks(links);
+    });
+
     li.appendChild(a);
+    li.appendChild(delBtn);
     list.appendChild(li);
   });
 }
+
 
 // ================================
 // 初期表示（ページ読込時）
@@ -102,4 +122,5 @@ form.addEventListener("submit", (e) => {
   input.value = "";
   input.focus();
 });
+
 
