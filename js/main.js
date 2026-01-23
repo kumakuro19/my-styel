@@ -4,6 +4,26 @@
 const STORAGE_KEY = "savedLinks";
 
 // ================================
+// URLを「表示用に短くする」
+// ================================
+function shortLabel(url) {
+  try {
+    const u = new URL(url);
+
+    // パスが長い場合は省略
+    const path =
+      u.pathname.length > 20
+        ? u.pathname.slice(0, 20) + "…"
+        : u.pathname;
+
+    return u.host + path;
+  } catch {
+    // URLとして解釈できなかった場合の保険
+    return url.length > 30 ? url.slice(0, 30) + "…" : url;
+  }
+}
+
+// ================================
 // DOM取得
 // ================================
 const form = document.getElementById("linkForm");
@@ -50,8 +70,8 @@ function renderLinks(links) {
     li.className = "list-item";
 
     const a = document.createElement("a");
-    a.href = url;
-    a.textContent = url;
+    a.href = url;                 // 実際に開く先（フルURL）
+    a.textContent = shortLabel(url); // 表示だけ短く
     a.target = "_blank";
     a.rel = "noopener noreferrer";
 
@@ -82,3 +102,4 @@ form.addEventListener("submit", (e) => {
   input.value = "";
   input.focus();
 });
+
