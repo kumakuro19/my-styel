@@ -18,8 +18,8 @@ body {
   gap: 16px;
 }
 
-.logo { font-weight: 700; text-decoration: none; color: #111; }
-.nav a { margin-left: 12px; text-decoration: none; color: #111; }
+.logo { font-weight: 700; text-decoration: none; color: #fff; }
+.nav a { margin-left: 12px; text-decoration: none; color: #fff; }
 .nav a:hover {
   text-decoration: underline;
   color: #ffcc00;
@@ -68,5 +68,6 @@ body {
 .btn-delete:hover {
   background: #f3f3f3;
 }
+
 
 
