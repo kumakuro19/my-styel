@@ -17,10 +17,36 @@
     </div>
   </header>
 
-  <main class="main">
-    <h1>Home</h1>
-    <p>ここがトップページです。</p>
-    <p><a href="./about.html">Aboutへ行く</a></p>
-  </main>
+ <main class="main">
+  <h1>Home</h1>
+
+  <section class="card">
+    <h2>リンク登録</h2>
+
+    <form id="linkForm" class="form">
+      <input
+        id="urlInput"
+        class="input"
+        type="url"
+        placeholder="https://example.com"
+        required
+        autocomplete="off"
+      />
+      <button class="btn" type="submit">追加</button>
+    </form>
+
+    <p class="hint">URLを入れて「追加」を押すと、下の一覧に保存されます。</p>
+  </section>
+
+  <section class="card">
+    <h2>リンク一覧</h2>
+    <ul id="linkList" class="list"></ul>
+  </section>
+
+  <!-- JS（保存処理） -->
+  <script src="./js/main.js"></script>
+</main>
+
 </body>
 </html>
+
